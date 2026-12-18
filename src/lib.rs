@@ -43,6 +43,9 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 cfg_if::cfg_if! {
     if #[cfg(rust_199)] {
         // Everything is implemented with `std`.
+    } else if #[cfg(target_os = "naos")] {
+        #[path = "naos.rs"]
+        mod imp;
     } else if #[cfg(target_os = "redox")] {
         #[path = "redox.rs"]
         mod imp;
